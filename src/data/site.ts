@@ -20,6 +20,7 @@ export const production = {
   title: "A Christmas Carol Story",
   opens: "December 18, 2026",
   dateTime: "2026-12-18",
+  programHref: "/programs/a-christmas-carol-story/",
 };
 
 export const navigation = [

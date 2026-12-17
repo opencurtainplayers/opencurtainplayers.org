@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { navigation, organization } from "../../src/data/site";
+import { navigation, organization, production } from "../../src/data/site";
 import { ticketEmbedUrl } from "../../src/lib/tickets.mjs";
 
 const pages = [
   ...navigation.map(({ href }) => href),
   "/accessibility/",
+  production.programHref,
   "/404.html",
 ];
 
@@ -272,4 +273,36 @@ test("320px reflow and reduced motion preserve access", async ({ page }) => {
   }
   await page.goto("/");
   await expect(page.locator(".hero-copy")).toHaveCSS("animation-name", "none");
+});
+
+test.describe("production program without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("opens from Programs with local artwork, full credits, and white bullet markers", async ({
+    page,
+  }) => {
+    await page.goto("/programs/");
+    await page
+      .getByRole("link", { name: `Read the ${production.title} program guide` })
+      .click();
+    await expect(page).toHaveURL(production.programHref);
+    const guide = page.getByRole("article", { name: production.title });
+    await expect(guide).toHaveCSS("background-color", "rgb(106, 168, 79)");
+    await expect(guide.getByRole("img")).toHaveJSProperty("naturalWidth", 864);
+    await expect(guide.locator("dl > div")).toHaveCount(16);
+    const bullets = guide.getByRole("listitem");
+    await expect(bullets).toHaveCount(22);
+    expect(
+      await bullets.evaluateAll((items) =>
+        items.every(
+          (item) =>
+            getComputedStyle(item).color === "rgb(255, 255, 255)" &&
+            getComputedStyle(item, "::marker").color === "rgb(255, 255, 255)",
+        ),
+      ),
+    ).toBe(true);
+    await expect(guide).toContainText("Luke Baision");
+    await expect(guide).toContainText("organization-reported");
+    await expect(page.locator("iframe, script")).toHaveCount(0);
+  });
 });

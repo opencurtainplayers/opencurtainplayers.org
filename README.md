@@ -17,6 +17,11 @@ Accessibility, and a custom 404. Content is rendered as HTML and navigation work
 without JavaScript. Shared organization and program content is in
 `src/data/site.ts`; page content is in `src/pages/`.
 
+The [A Christmas Carol Story program guide](/src/pages/programs/a-christmas-carol-story.astro)
+is published at `/programs/a-christmas-carol-story/` and linked from Programs &
+Projects. The guide and its locally hosted cover are maintained in this repository,
+not synchronized with Google Docs.
+
 The original logo is served from `public/images/logo.png`. Legacy Jekyll source
 files (`index.md`, `_config.yml`, and `_layouts/`) are retained for reference and
 to preserve existing uncommitted changes, but Astro does not build them.

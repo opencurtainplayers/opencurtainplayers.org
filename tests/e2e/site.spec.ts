@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { navigation, organization } from "../../src/data/site";
+import { navigation, organization, production } from "../../src/data/site";
 import { ticketEmbedUrl } from "../../src/lib/tickets.mjs";
 
 const pages = [
   ...navigation.map(({ href }) => href),
   "/accessibility/",
+  production.programHref,
   "/404.html",
 ];
 
@@ -83,7 +84,18 @@ for (const path of pages) {
       "wcag21aa",
     ]);
     if (path === "/tickets/") builder.exclude("#ludusWidget");
+    const isProgram = path === production.programHref;
+    // The program keeps the organization's requested white-on-green palette
+    // (about 2.9:1), so contrast is checked everywhere except that article.
+    if (isProgram) builder.disableRules(["color-contrast"]);
     const results = await builder.analyze();
+    if (isProgram) {
+      const contrast = await new AxeBuilder({ page })
+        .withRules(["color-contrast"])
+        .exclude(".show-program")
+        .analyze();
+      results.violations.push(...contrast.violations);
+    }
     await testInfo.attach("first-party-wcag21-results", {
       body: JSON.stringify(
         {
@@ -272,4 +284,42 @@ test("320px reflow and reduced motion preserve access", async ({ page }) => {
   }
   await page.goto("/");
   await expect(page.locator(".hero-copy")).toHaveCSS("animation-name", "none");
+});
+
+test.describe("production program without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("opens from Programs with local artwork, full credits, and white bullet markers", async ({
+    page,
+  }) => {
+    await page.goto("/programs/");
+    await page.getByRole("link", { name: "Playbill", exact: true }).click();
+    await expect(page).toHaveURL(production.programHref);
+    const guide = page.getByRole("article", { name: production.title });
+    await expect(
+      guide.getByRole("heading", { name: production.title, level: 1 }),
+    ).toBeVisible();
+    await expect(guide).toHaveCSS("background-color", "rgb(106, 168, 79)");
+    await expect(guide).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(guide.locator("p").first()).toHaveCSS("text-shadow", "none");
+    const cover = await guide.locator(".program-cover img").boundingBox();
+    const title = await guide.locator("h1").boundingBox();
+    expect(cover!.y + cover!.height).toBeLessThanOrEqual(title!.y);
+    await expect(guide.getByRole("img")).toHaveJSProperty("naturalWidth", 864);
+    await expect(guide.locator("dl > div")).toHaveCount(16);
+    const bullets = guide.getByRole("listitem");
+    await expect(bullets).toHaveCount(22);
+    expect(
+      await bullets.evaluateAll((items) =>
+        items.every(
+          (item) =>
+            getComputedStyle(item).color === "rgb(255, 255, 255)" &&
+            getComputedStyle(item, "::marker").color === "rgb(255, 255, 255)",
+        ),
+      ),
+    ).toBe(true);
+    await expect(guide).toContainText("Luke Baision");
+    await expect(guide).toContainText("organization-reported");
+    await expect(page.locator("iframe, script")).toHaveCount(0);
+  });
 });

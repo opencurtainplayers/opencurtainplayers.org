@@ -1,0 +1,444 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { organization, production } from "../../data/site";
+
+const cast = [
+  ["Sam", "Jeff Stasko"],
+  ["Ash", "Mary Packard Baision"],
+  ["Frankie", "Kate Rust"],
+  ["Charlie", "George Humphrey"],
+  ["Jamie", "Fran Alvidrez"],
+  ["Alex", "Eryn Rogers-Cazares"],
+  ["Stevie", "Scotty Schrier"],
+  ["Terry", "Scatter Schrier"],
+  ["Pat", "Jackson Hamilton"],
+  ["Joe", "Melissa Gebara"],
+  ["Parker", "Harper Stasko"],
+  ["Nicky", "Christy Carmichael"],
+  ["Jordan", "Bayla Stewart"],
+  ["Quinn", "Lincoln Carmichael"],
+  ["Taylor", "Avry Stewart"],
+  ["Chris", "Manny Velez"],
+];
+---
+
+<SiteLayout
+  title={`${production.title} | Program guide`}
+  description={`Read the show synopsis, director’s note, cast biographies, and production credits for ${production.title}.`}
+>
+  <article class="show-program" aria-labelledby="program-title">
+    <header class="program-cover">
+      <img
+        src="/images/a-christmas-carol-story-cover.jpg"
+        alt="Hand-lettered title decorated with holly, pink bunny ears, and Christmas lights."
+        width="864"
+        height="1152"
+      />
+      <div>
+        <h1 id="program-title">{production.title}</h1>
+        <p>
+          Written &amp; Directed by Katie Stasko
+          <br />
+          Presented by {organization.name}, Inc.
+          <br />
+          Cover &amp; Program Artwork by Kate Rust
+        </p>
+        <p>
+          <time datetime={production.dateTime}>December 18</time>–
+          <time datetime="2026-12-20">20, 2026</time>
+          <br />
+          MacBeth and Cheese — Brandon, FL
+          <br />
+          Fri 7 PM, Sat 3 PM &amp; 7 PM, Sun 3 PM
+        </p>
+      </div>
+    </header>
+
+    <div class="program-reading">
+      <section>
+        <h2>About the Show</h2>
+        <p>
+          The company is rehearsed, the stage is set, and everyone is ready to
+          present a classic rendition of Charles Dickens’{" "}
+          <em>A Christmas Carol</em>—until they open the crates and discover
+          they have the props and costumes for <em>A Christmas Story</em>{" "}
+          instead. With opening night underway and no time to turn back,
+          Victorian London collides with pink bunny suits, leg lamps, and
+          holiday chaos in this hilarious comedy mashup proving that the show
+          must go on!
+        </p>
+      </section>
+
+      <section>
+        <h2>A Note from the Director</h2>
+        <p>
+          Happy Holidays, and thank you so much for joining us during this
+          festive season! We are thrilled to have you here celebrating with us.
+        </p>
+        <p>
+          Bringing this production to the stage has been a true labor of love,
+          and it would not have been possible without an incredible village of
+          supporters. First, a heartfelt personal thank you to my friends who
+          have stood by me through opening a theater, writing my first play, and
+          stepping into the director’s chair.
+        </p>
+        <p>
+          A very special thank you goes to my husband, Jeff, whom I jokingly
+          call the "Executive Producer" of this production—and who is also
+          making his stage debut. Thank you to Scotty, who endured reading the
+          first draft of the script, the second, the third, and the revisions of
+          the revisions—and was always available to bounce ideas off of and
+          never said no to making a prop. Thank you to Pete for building me a
+          door, and to Kate Rust for designing the amazing artwork for our
+          program and being so encouraging through it all.
+        </p>
+        <p>
+          We are also deeply grateful to Action Karate in Valrico for generously
+          letting us use their studio for free for rehearsals, to MacBeth and
+          Cheese for providing the theater, equipment, and so many set pieces
+          and props, and to all of the local businesses and individuals that
+          sponsored our sensory kits to help make our performances welcoming for
+          everyone.
+        </p>
+        <p>
+          Behind the scenes, thank you to my board members, Karen and Rachel,
+          for stepping up to keep everything moving smoothly. Finally, thank you
+          to every single actor who took a chance on this show and gave up their
+          time to perform with us.
+        </p>
+        <p>
+          Thank you again for supporting local theater. Sit back, relax, and
+          enjoy the show!
+        </p>
+        <p>
+          <strong>Katie Stasko, Director</strong>
+        </p>
+      </section>
+
+      <section>
+        <h2>Cast List</h2>
+        <dl class="cast-list">
+          {cast.map(([character, performer]) => (
+            <div>
+              <dt>{character}</dt>
+              <dd>{performer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Cast</h2>
+        <ul class="program-bullets">
+          <li>
+            <strong>Jeff Stasko:</strong> Jeff Stasko (the Director) is excited
+            to make his theater debut as Sam in <em>A Christmas Carol Story</em>{" "}
+            with Open Curtain Players. This production marks both his first role
+            in theater and his first performance with the company. He’s grateful
+            for the opportunity to join the cast and looks forward to sharing
+            this special story with the audience.
+          </li>
+          <li>
+            <strong>Mary Packard Baision:</strong> Mary Packard Baision (Ash -
+            the stage manager) This former theater kid for life grew up on a
+            Christmas Tree farm—just like T. Swift! She wants to thank Open
+            Curtain Players for their beautiful vision of inclusivity. She is
+            honored to be sharing the stage with her beloved son, Luke!
+          </li>
+          <li>
+            <strong>Kate Rust:</strong> Kate is returning to another Christmas
+            production, this year as Frankie. Kate wanted more than anything to
+            be an actor many years ago. ALAS! She had to turn to a life of crime
+            as a pirate on the seven seas. After amassing many ducats and
+            doubloons she gave it all up and moved to Tampa. Now she is living
+            life to the fullest.
+          </li>
+          <li>
+            <strong>George Humphrey:</strong> George (Charley / Marley / Fred /
+            Old Joe) is thrilled to be making his stage debut with Open Curtain
+            Players! Stepping into the spotlight for the very first time, George
+            is taking on the fun and dynamic challenge of playing Charley—who
+            brings Marley, Fred, and Old Joe to life on stage. He has loved
+            learning the ins and outs of theater throughout the rehearsal
+            process and is excited to share the magic of live performance with
+            the audience. Thank you to friends, family, and the entire cast and
+            crew for their support!
+          </li>
+          <li>
+            <strong>Fran Alvidrez:</strong> Fran is thrilled to be Jamie (your
+            lovely actually HERE ON TIME Scrooge), having survived betrayal,
+            heartbreak, and high school. Some notable roles are Joezer the High
+            Priest (<em>Jesus Christ Superstar</em>), Nosey Nancy (
+            <em>Not so True Story of Cinderella Part 2</em>), Scourie (
+            <em>Peter Pan</em>), Romeo (<em>Romeo &amp; Juliet</em>), Pete
+            Bottom (<em>A Midsummer Night's Dream</em>), Claudio (
+            <em>Much Ado About Nothing</em>), Taylor McKessie (
+            <em>High School Musical</em>), and Scuttle (
+            <em>The Little Mermaid</em>). She’s the man, am I right!? Enjoy the
+            show!!
+          </li>
+          <li>
+            <strong>Eryn Rogers-Cazares:</strong> Eryn Rogers-Cazares (Alex) is
+            happy to perform with Open Curtain Players for the first time! He's
+            often seen at Village Players either on-stage or behind the scenes,
+            most known for his roles as Peter Pan in <em>Peter Pan</em> and the
+            Assistant Director for <em>The Not So True Story Of Cinderella</em>.
+            He gives his thanks to his husband Divine, who's serving the Navy so
+            he can continue doing theatre, and his siblings Nick and Lucy for
+            always supporting him.
+          </li>
+          <li>
+            <strong>Scotty Schrier:</strong> Scotty Schrier is no stranger to
+            the stage. (He met his wife during a high school play many years
+            ago!) He enjoys making people laugh, which is pretty good as he was
+            cast in a comedy. (No pressure!) If you are still reading this, give
+            us all a good "BAH! HUMBUG!" to get everyone in the mood.
+          </li>
+          <li>
+            <strong>Scatter Schrier:</strong> Scatter Monster is an adorable
+            orange monster who loves to help people out. Whether it's by eating
+            all of their leftover marshmallows, or running away during bath
+            time...you just never know what he's going to do next. This is
+            Scatter's very first credited appearance in a production! He had a
+            bit part last year during Village Players' "Classic Christmas". Who
+            knows, with enough sugar in his system, he may land a lead role yet!
+          </li>
+          <li>
+            <strong>Jackson Hamilton:</strong> Jackson Hamilton is 22 years old,
+            this will be his Debut show with Open Curtain Players, he has been
+            seen in such roles including: Tom Collins in <em>Rent</em> and Ali
+            Hakim in <em>Oklahoma</em>. This show has been such a rewarding
+            opportunity. He is so happy to be working with this wonderful cast
+            and wishes to thank them all for their hard work! He would also like
+            to thank his friends and family for their years of support.
+          </li>
+          <li>
+            <strong>Melissa Gebara:</strong> Originally from Georgia, Melissa
+            Gebara is no stranger to theater. Her repertoire includes Truvy in{" "}
+            <em>Steel Magnolias</em> in Elizabethtown, Kentucky, Hot Lips
+            Houlihan in <em>MASH</em> in Tifton, Georgia and various other roles
+            in both those cities. More recently, Melissa was in two shows with
+            Valrico Players: <em>Appointment with Death</em> and{" "}
+            <em>the Trial of Ebenezer Scrooge</em>. Ever since she was a child
+            she loved the theater. This is her first show with Open Curtain
+            Players.
+          </li>
+          <li>
+            <strong>Harper Stasko:</strong> Harper (Young Scrooge / Boy with
+            Turkey) is excited to take the stage again with Open Curtain
+            Players! No stranger to the spotlight, Harper has previously
+            appeared in three productions with The Village Players and two shows
+            with the Florida Academy of Performing Arts. He loves bringing
+            characters to life on stage and hopes you enjoy this festive holiday
+            classic as much as he enjoyed rehearsing it. Merry Christmas!
+          </li>
+          <li>
+            <strong>Christy Carmichael:</strong> Christy is thrilled to join
+            this incredible cast of friends who have become family. She is
+            especially excited to share the stage once again with her son,
+            Lincoln. You may have seen her at Village Players in the production
+            of <em>Appointment with Death</em> (Nadine) and <em>Peter Pan</em>{" "}
+            (Whipples). She wishes to thank Katie for this amazing opportunity
+            and for her vision to create something truly special for our
+            community.
+          </li>
+          <li>
+            <strong>Bayla Stewart:</strong> Bayla Stewart (Girl
+            Cratchitt/Jordan) is excited to have her first debut with Open
+            Curtain Players, Inc. Bayla has previously appeared in three
+            productions with The Village Players and stage crew with The Missing
+            Piece Theater. She loves bringing characters to life on stage and as
+            well creating magic behind the stage. Bayla thanks G-d, her family,
+            and Director Katie for this opportunity.
+          </li>
+          <li>
+            <strong>Lincoln Carmichael:</strong> Lincoln is excited to be
+            surrounded by friends for this amazing production. While his debut
+            on the stage was the role of Tiny Tim in <em>Christmas Chaos</em> at
+            Village Players, he has grown into other roles for this production.
+            You may have also seen him as Nibs in <em>Peter Pan</em> last year.
+            While off stage, Lincoln loves nothing more than playing video games
+            with his friends. He hopes you enjoy the show!
+          </li>
+          <li>
+            <strong>Avry Stewart:</strong> Avry Stewart (Taylor/Tiny Tim) is
+            excited to have her first debut with Open Curtain Players, Inc. She
+            has previously appeared in productions with The Village Players, The
+            Missing Piece Theater, MacBeth and Cheese, and The Florida
+            Performing Arts Academy. Avry loves being on stage and making people
+            laugh. Avry thanks G-d, her family, and Director Katie for this
+            opportunity.
+          </li>
+          <li>
+            <strong>Manny Velez:</strong> Manny is thrilled to make his Open
+            Curtain Players debut and is especially excited to be part of such a
+            wonderful, sensory-friendly group. His previous stage credits
+            include work with Valrico Village Players and Plant City
+            Entertainment. When he isn't busy playing the ultimate arrogant
+            actor who arrives late and demands his role anyway, Manny enjoys
+            spending the holidays with friends and family, and believes one of
+            the best parts of Christmas is spreading joy through live theater.
+            Enjoy the show!
+          </li>
+          <li>
+            <strong>Luke</strong> - Luke Baision is thrilled to return to the
+            stage in his second speaking role after his dazzling debut as Elf #2
+            in his class play, last year! His future goals include moving to
+            Colorado as soon as possible and pursuing a career in fine arts!
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Production Crew</h2>
+        <ul class="program-bullets">
+          <li>
+            <strong>Writer &amp; Director — Katherine Stasko:</strong> Katherine
+            Stasko (Writer &amp; Director) is making her directorial debut with{" "}
+            <em>A Christmas Carol Story</em>—and after writing all of the
+            holiday mix-ups on the page, she has loved watching this incredible
+            cast bring the chaos to life on stage! Katherine is so thankful to
+            her friends and family for cheering her on and helping make this
+            dream a reality. Sit back, relax, and enjoy the show!
+          </li>
+          <li>
+            <strong>
+              Assistant Director &amp; Stage Manager — Rachel Cohen Stuart:
+            </strong>{" "}
+            Rachel Cohen Stuart (Assistant Director/Stage Manager) is excited to
+            have her first debut with Open Curtain Players, Inc. She enjoys her
+            roles as behind-the-scenes crew. She thanks G-d, her family, and
+            Director Katie for this opportunity.
+          </li>
+          <li>
+            <strong>Line Prompter — Karen Stromquist:</strong> Karen Stromquist
+            has been a line prompter for many productions and is so happy to be
+            a part of this show as well. She wishes everyone Happy Holidays.
+          </li>
+          <li>
+            <strong>Lights &amp; Sound — Aria Velez:</strong> Aria is no
+            stranger to Lights and Sounds. After working with a number of
+            theater companies in the area she is proud to bring her talent and
+            dedication to Open Curtain Players. She is excited to be in another
+            Christmas show with her father Manny Velez.
+          </li>
+          <li>
+            <strong>Cover &amp; Program Artwork — Kate Rust:</strong> Kate is
+            delighted to contribute both onstage as Frankie and offstage as the
+            artist behind this production's cover and program artwork.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>About {organization.name}</h2>
+        <p>
+          {organization.name}, Inc. is a non-profit community theater
+          organization based in Valrico/Brandon, FL. Its 501(c)(3) status and
+          Florida charity registration (#{organization.charityRegistration}) are
+          organization-reported. See the{" "}
+          <a href="/contact/#registration">
+            registration details and verification notice
+          </a>
+          . Visit <a href="/">OpenCurtainPlayers.org</a> for upcoming shows and
+          ways to support!
+        </p>
+      </section>
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .show-program {
+    background: #6aa84f;
+    color: #fff;
+    padding: clamp(1.5rem, 5vw, 4rem) max(1rem, 5vw);
+  }
+
+  .program-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    max-width: 54rem;
+    margin: 0 auto clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .program-cover img {
+    display: block;
+    width: 80%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .program-cover > div {
+    width: 100%;
+    max-width: 70ch;
+    margin-inline: auto;
+  }
+
+  .show-program h1,
+  .show-program h2 {
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: normal;
+  }
+
+  .show-program h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .show-program h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .show-program a {
+    color: inherit;
+  }
+
+  .show-program a:focus-visible {
+    outline-color: #000;
+  }
+
+  .program-reading {
+    max-width: 70ch;
+    margin-inline: auto;
+  }
+
+  .program-reading section + section {
+    margin-top: 2.75rem;
+  }
+
+  .cast-list {
+    margin: 0;
+  }
+
+  .cast-list div {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 2fr);
+    column-gap: 1rem;
+    padding-block: 0.25rem;
+  }
+
+  .cast-list dt {
+    font-weight: 700;
+  }
+
+  .cast-list dd {
+    margin: 0;
+  }
+
+  .program-bullets {
+    padding-inline-start: 1.35rem;
+  }
+
+  .program-bullets li + li {
+    margin-top: 1rem;
+  }
+
+  .program-bullets li::marker {
+    color: #fff;
+  }
+</style>

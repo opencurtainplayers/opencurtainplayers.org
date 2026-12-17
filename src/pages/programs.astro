@@ -27,9 +27,14 @@ import { production, programs } from "../data/site";
           booking.
         </p>
       </div>
-      <a class="button button-dark" href="/tickets/">
-        Find tickets
-      </a>
+      <div class="actions production-actions">
+        <a class="button button-dark" href="/tickets/">
+          Find tickets
+        </a>
+        <a class="button" href={production.programHref}>
+          Playbill
+        </a>
+      </div>
     </div>
   </section>
   <section
@@ -59,3 +64,9 @@ import { production, programs } from "../data/site";
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .production-actions {
+    margin-top: 0;
+  }
+</style>

@@ -359,14 +359,19 @@ const cast = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 2.5rem);
-    max-width: 70ch;
+    max-width: 54rem;
     margin: 0 auto clamp(2.5rem, 6vw, 5rem);
   }
 
   .program-cover img {
     display: block;
-    width: min(100%, 26rem);
+    width: 100%;
     height: auto;
+  }
+
+  .program-cover > div {
+    width: 100%;
+    max-width: 70ch;
     margin-inline: auto;
   }
 

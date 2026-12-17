@@ -293,11 +293,12 @@ test.describe("production program without JavaScript", () => {
     page,
   }) => {
     await page.goto("/programs/");
-    await page
-      .getByRole("link", { name: `Read the ${production.title} program guide` })
-      .click();
+    await page.getByRole("link", { name: "Playbill", exact: true }).click();
     await expect(page).toHaveURL(production.programHref);
     const guide = page.getByRole("article", { name: production.title });
+    await expect(
+      guide.getByRole("heading", { name: production.title, level: 1 }),
+    ).toBeVisible();
     await expect(guide).toHaveCSS("background-color", "rgb(106, 168, 79)");
     await expect(guide).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(guide.locator("p").first()).toHaveCSS("text-shadow", "none");

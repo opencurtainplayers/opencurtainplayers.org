@@ -301,6 +301,9 @@ test.describe("production program without JavaScript", () => {
     await expect(guide).toHaveCSS("background-color", "rgb(106, 168, 79)");
     await expect(guide).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(guide.locator("p").first()).toHaveCSS("text-shadow", "none");
+    const cover = await guide.locator(".program-cover img").boundingBox();
+    const title = await guide.locator("h1").boundingBox();
+    expect(cover!.y + cover!.height).toBeLessThanOrEqual(title!.y);
     await expect(guide.getByRole("img")).toHaveJSProperty("naturalWidth", 864);
     await expect(guide.locator("dl > div")).toHaveCount(16);
     const bullets = guide.getByRole("listitem");

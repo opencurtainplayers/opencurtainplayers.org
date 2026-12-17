@@ -357,17 +357,17 @@ const cast = [
 
   .program-cover {
     display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 24rem);
-    gap: clamp(1.25rem, 4vw, 3rem);
-    align-items: center;
-    justify-content: center;
-    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    max-width: 70ch;
+    margin: 0 auto clamp(2.5rem, 6vw, 5rem);
   }
 
   .program-cover img {
     display: block;
-    width: 100%;
+    width: min(100%, 26rem);
     height: auto;
+    margin-inline: auto;
   }
 
   .show-program h1,
@@ -434,16 +434,5 @@ const cast = [
 
   .program-bullets li::marker {
     color: #fff;
-  }
-
-  @media (max-width: 40rem) {
-    .program-cover {
-      grid-template-columns: minmax(0, 26rem);
-    }
-
-    .program-cover img {
-      width: min(65%, 14rem);
-      margin-inline: auto;
-    }
   }
 </style>

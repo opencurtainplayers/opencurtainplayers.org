@@ -84,7 +84,18 @@ for (const path of pages) {
       "wcag21aa",
     ]);
     if (path === "/tickets/") builder.exclude("#ludusWidget");
+    const isProgram = path === production.programHref;
+    // The program keeps the organization's requested white-on-green palette
+    // (about 2.9:1), so contrast is checked everywhere except that article.
+    if (isProgram) builder.disableRules(["color-contrast"]);
     const results = await builder.analyze();
+    if (isProgram) {
+      const contrast = await new AxeBuilder({ page })
+        .withRules(["color-contrast"])
+        .exclude(".show-program")
+        .analyze();
+      results.violations.push(...contrast.violations);
+    }
     await testInfo.attach("first-party-wcag21-results", {
       body: JSON.stringify(
         {
@@ -288,6 +299,8 @@ test.describe("production program without JavaScript", () => {
     await expect(page).toHaveURL(production.programHref);
     const guide = page.getByRole("article", { name: production.title });
     await expect(guide).toHaveCSS("background-color", "rgb(106, 168, 79)");
+    await expect(guide).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(guide.locator("p").first()).toHaveCSS("text-shadow", "none");
     await expect(guide.getByRole("img")).toHaveJSProperty("naturalWidth", 864);
     await expect(guide.locator("dl > div")).toHaveCount(16);
     const bullets = guide.getByRole("listitem");
